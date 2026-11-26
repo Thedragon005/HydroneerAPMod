@@ -68,7 +68,6 @@ function VeggiesHooks:GrowVeggies(context)
     seen[key] = true
 
     GlobalVeggiesDict[label] = (GlobalVeggiesDict[label] or 0) + 1
-    print(label .. " created by crop! Total: " .. GlobalVeggiesDict[label] .. "\n")
 	print("GlobalVeggiesDict updated : "..label.." =>"..TableHelpers.Dump(GlobalVeggiesDict[label]))
 
 end

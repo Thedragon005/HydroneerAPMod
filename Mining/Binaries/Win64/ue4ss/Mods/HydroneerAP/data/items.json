@@ -1,0 +1,464 @@
+[
+	{ 
+		"type": "Shop Items",
+		"name": "Anvil",
+		"internal_name": "BP_Anvil",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Camping Bed",
+		"internal_name": "BP_BedCamping",
+		"quantity": 1,
+		"progressive": 0
+    },	
+	{ 
+		"type": "Shop Items",
+		"name": "Fancy Bed",
+		"internal_name": "BP_BedFancy",
+		"quantity": 1,
+		"progressive": 0
+    },	
+	{ 
+		"type": "Shop Items",
+		"name": "Cottage Doorway",
+		"internal_name": "BP_BuildCottageDoorway",
+		"quantity": 1,
+		"progressive": 0
+    },	
+	{ 
+		"type": "Shop Items",
+		"name": "Greenhouse Door",
+		"internal_name": "BP_BuildGreenhouseDoorway",
+		"quantity": 1,
+		"progressive": 0
+    },	
+	{ 
+		"type": "Shop Items",
+		"name": "Stone Door",
+		"internal_name": "BP_BuildStoneDoorway",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Wood Door",
+		"internal_name": "BP_BuildWoodDoorway",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Funnel",
+		"internal_name": "BP_Funnel",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Grinding Wheel",
+		"internal_name": "BP_GrindingWheel",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Hand Sorter",
+		"internal_name": "BP_HandSorter",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pallet",
+		"internal_name": "BP_ItemPallet",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Scale",
+		"internal_name": "BP_Scales",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Furnace",
+		"internal_name": "BP_SmallFurnace",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Smelter",
+		"internal_name": "BP_Smelter",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Conveyor (Left)",
+		"internal_name": "BP_ConveyorLeft",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Conveyor (Right)",
+		"internal_name": "BP_ConveyorRight",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Conveyor Splitter (Left)",
+		"internal_name": "BP_ConveyorSplitter_Alt",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Conveyor Splitter (Right)",
+		"internal_name": "BP_ConveyorSplitter",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Conveyor (Straight)",
+		"internal_name": "BP_ConveyorStraight",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Conveyor (Vertical)",
+		"internal_name": "BP_ConveyorVertical",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Centraliser Hook",
+		"internal_name": "BP_HookCentraliser",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Gem Polisher Hook",
+		"internal_name": "BP_HookGemPolisher",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Saw Hook",
+		"internal_name": "BP_HookLogicSaw",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Merger Hook",
+		"internal_name": "BP_HookMerger",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Cut Veggies Stacker",
+		"internal_name": "BP_CutVegStacker",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Veggies Dicer Hook",
+		"internal_name": "BP_HookVegDicer",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Mill",
+		"internal_name": "BP_Mill",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Plant Pot",
+		"internal_name": "BP_PlantPot",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Seed Box",
+		"internal_name": "BP_ShelfSeedBox",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Stove",
+		"internal_name": "BP_Stove",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Wall Lantern",
+		"internal_name": "BP_BuildWallLantern",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Standing Torch",
+		"internal_name": "BP_StandingTorch",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Button",
+		"internal_name": "BP_LogicButton",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Compressor",
+		"internal_name": "BP_LogicCompressor",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Content Reader",
+		"internal_name": "BP_LogicContentReader",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Counter",
+		"internal_name": "BP_LogicCounter",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Destroyer",
+		"internal_name": "BP_LogicDestroyer",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Dual Add",
+		"internal_name": "BP_LogicDualAdd",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Dual Divide",
+		"internal_name": "BP_LogicDualDivide",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Dual Equals",
+		"internal_name": "BP_LogicDualEquals",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Dual Greather Than",
+		"internal_name": "BP_LogicDualGreaterThan",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Dual Multiply",
+		"internal_name": "BP_LogicDualMultiply",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Dual Sub",
+		"internal_name": "BP_LogicDualSub",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Durability Reader",
+		"internal_name": "BP_LogicDurabilityReader",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Elbow Cable",
+		"internal_name": "BP_LogicElbow",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Delay1 Hook",
+		"internal_name": "BP_LogicHookDelay1",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Delay10 Hook",
+		"internal_name": "BP_LogicHookDelay10",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Diode Hook",
+		"internal_name": "BP_LogicHookDiode",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Display Hook",
+		"internal_name": "BP_LogicHookDisplay",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Flip Hook",
+		"internal_name": "BP_LogicHookFlip",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Flip Flop Hook",
+		"internal_name": "BP_LogicHookFlipFlop",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Light Hook",
+		"internal_name": "BP_LogicHookLight",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Validator Hook",
+		"internal_name": "BP_LogicHookValidator",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Valve Hook",
+		"internal_name": "BP_LogicHookValve",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Keypad",
+		"internal_name": "BP_LogicKeypad",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Lamp",
+		"internal_name": "BP_LogicLamp",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Lever",
+		"internal_name": "BP_LogicLever",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Magnet",
+		"internal_name": "BP_LogicMagnet",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Mini Nuke",
+		"internal_name": "BP_LogicMiniNuke",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Repeater",
+		"internal_name": "BP_LogicRepeater",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Smelter",
+		"internal_name": "BP_LogicSmelter",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Spanner Hurler",
+		"internal_name": "BP_LogicSpannerHurler",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Straight Cable",
+		"internal_name": "BP_LogicStraight",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic T Cable",
+		"internal_name": "BP_LogicT",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic TNT",
+		"internal_name": "BP_LogicTNT",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Weight Reader",
+		"internal_name": "BP_LogicWeightReader",
+		"quantity": 1,
+		"progressive": 2
+    }
+]
