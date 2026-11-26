@@ -86,20 +86,28 @@ function ShopHooks:ProcessShopItems()
                 #enabledItems,
                 #enabledItems > 0 and table.concat(enabledItems, "\n  ") or "None")
         }
-        --print(table.concat(output, "\n") .. "\n")
+        print(table.concat(output, "\n") .. "\n")
     end)
 end
 
 function ShopHooks:LockItem(item, disabledList, enabledList)
-    if item and type(item.get) == "function" then
+	if item and type(item.get) == "function" then
         item = item:get()
     end
     if not (item and item:IsValid()) then return end
-
+	
     local class = ClassOf(item)
-    local isLocked = not TableHelpers.Contains(UnlockedShopItemsList or {}, class)
+	if class == "BP_BuildFunctionless_C" then 
+		realclass = item.Name:ToString()
+	else
+		realclass = class
+	end
+	
+	local isLocked = not TableHelpers.Contains(UnlockedShopItemsList or {}, realclass)
     local pawnResponse = PAWN_RESPONSE_BY_LOCKED[isLocked]
-    local itemLabel = string.format("%s | Class: %s", item:GetFName():ToString(), class)
+    local itemLabel = realclass
+	--local itemLabel = string.format("%s | Class: %s", item:GetFName():ToString(), class)
+	itemLabel = string.format("%s",itemLabel )
 
     if isLocked then
         if disabledList then

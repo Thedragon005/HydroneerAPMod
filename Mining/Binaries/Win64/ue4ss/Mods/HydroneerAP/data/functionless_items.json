@@ -1,0 +1,583 @@
+[
+  {
+    "type": "Housing",
+    "name": "Cottage Roof Corner Inverted",
+    "internal_name": "Cottage_Roof_Corner_Inverted",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Roof Peak",
+    "internal_name": "Cottage_Roof_Peak",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Pillar Foundation",
+    "internal_name": "Wood_Pillar_Foundation",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Wall",
+    "internal_name": "Cottage_Wall",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Wall Angled",
+    "internal_name": "Cottage_Wall_Angled",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Wall Angled Alt",
+    "internal_name": "Cottage_Wall_Angled_Alt",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Wall Half",
+    "internal_name": "Cottage_Wall_Half",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Wall Peak",
+    "internal_name": "Cottage_Wall_Peak",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Wall Window",
+    "internal_name": "Cottage_Wall_Window",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Floor",
+    "internal_name": "Cottage_Floor",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Pillar Half",
+    "internal_name": "Wood_Pillar_Half",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Decoration",
+    "name": "Decorative Pole",
+    "internal_name": "Decorative_Pole",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Utility",
+    "name": "Tin Sheet",
+    "internal_name": "Tin_Sheet",
+    "quantity": 1,
+    "progressive": 2
+  },
+  {
+    "type": "Utility",
+    "name": "Tin Sheet Long Ramp",
+    "internal_name": "Tin_Sheet_Long_Ramp",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Utility",
+    "name": "Tin Sheet Ramp",
+    "internal_name": "Tin_Sheet_Ramp",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Utility",
+    "name": "Tin Sheet Corner",
+    "internal_name": "Tin_Sheet_Corner",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Furniture",
+    "name": "Wooden Table",
+    "internal_name": "Wooden_Table",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Utility",
+    "name": "Tin Sheet Triangle",
+    "internal_name": "Tin_Sheet_Triangle",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Utility",
+    "name": "Tin Sheet Long Triangle",
+    "internal_name": "Tin_Sheet_Long_Triangle",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Furniture",
+    "name": "Simple Chair",
+    "internal_name": "Simple_Chair",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wooden Stairs",
+    "internal_name": "Wooden_Stairs",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Roof",
+    "internal_name": "Wood_Roof",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wooden Window",
+    "internal_name": "Wooden_Window",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wooden Window Triangle",
+    "internal_name": "Wooden_Window_Triangle",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wooden Window Angled",
+    "internal_name": "Wooden_Window_Angled",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Floor Small",
+    "internal_name": "Greenhouse_Floor_Small",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Concrete Floor",
+    "internal_name": "Concrete_Floor",
+    "quantity": 1,
+    "progressive": 2
+  },
+  {
+    "type": "Housing",
+    "name": "Concrete Floor Large",
+    "internal_name": "Concrete_Floor_Large",
+    "quantity": 1,
+    "progressive": 2
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Roof Corner",
+    "internal_name": "Wood_Roof_Corner",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Roof Corner Inverted",
+    "internal_name": "Wood_Roof_Corner_Inverted",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Roof Peak",
+    "internal_name": "Wood_Roof_Peak",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Floor",
+    "internal_name": "Wood_Floor",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Pillar",
+    "internal_name": "Greenhouse_Pillar",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Decoration",
+    "name": "Decorative Pole Angled",
+    "internal_name": "Decorative_Pole_Angled",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Pillar Foundation",
+    "internal_name": "Greenhouse_Pillar_Foundation",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Pillar Half",
+    "internal_name": "Greenhouse_Pillar_Half",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Roof",
+    "internal_name": "Greenhouse_Roof",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Roof Corner",
+    "internal_name": "Greenhouse_Roof_Corner",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Roof Corner Inverted",
+    "internal_name": "Greenhouse_Roof_Corner_Inverted",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Roof Peak",
+    "internal_name": "Greenhouse_Roof_Peak",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Wall",
+    "internal_name": "Greenhouse_Wall",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Wall Angled",
+    "internal_name": "Greenhouse_Wall_Angled",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Wall Angled Alt",
+    "internal_name": "Greenhouse_Wall_Angled_Alt",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Wall Half",
+    "internal_name": "Greenhouse_Wall_Half",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Wall Peak",
+    "internal_name": "Greenhouse_Wall_Peak",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Wall Window",
+    "internal_name": "Greenhouse_Wall_Window",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Furniture",
+    "name": "Fancy Rug",
+    "internal_name": "Fancy_Rug",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Furniture",
+    "name": "Fancy Chair",
+    "internal_name": "Fancy_Chair",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Furniture",
+    "name": "Fancy Table",
+    "internal_name": "Fancy_Table",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Decoration",
+    "name": "Planter Box",
+    "internal_name": "Planter_Box",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Decoration",
+    "name": "Deer Trophy",
+    "internal_name": "Deer_Trophy",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Furniture",
+    "name": "Throne",
+    "internal_name": "Throne",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Floor Small",
+    "internal_name": "Stone_Floor_Small",
+    "quantity": 1,
+    "progressive": 2
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Pillar",
+    "internal_name": "Stone_Pillar",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Pillar Foundation",
+    "internal_name": "Stone_Pillar_Foundation",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Floor",
+    "internal_name": "Stone_Floor",
+    "quantity": 1,
+    "progressive": 2
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Pillar Half",
+    "internal_name": "Stone_Pillar_Half",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Roof",
+    "internal_name": "Stone_Roof",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Roof Corner",
+    "internal_name": "Stone_Roof_Corner",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Roof Corner Inverted",
+    "internal_name": "Stone_Roof_Corner_Inverted",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Roof Peak",
+    "internal_name": "Stone_Roof_Peak",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Wall",
+    "internal_name": "Stone_Wall",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Wall Angled",
+    "internal_name": "Stone_Wall_Angled",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Wall Angled Alt",
+    "internal_name": "Stone_Wall_Angled_Alt",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Wall Half",
+    "internal_name": "Stone_Wall_Half",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Wall Peak",
+    "internal_name": "Stone_Wall_Peak",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Stone Wall Window",
+    "internal_name": "Stone_Wall_Window",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Double Wooden Stairs",
+    "internal_name": "Wooden_Stairs_Double",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Wall",
+    "internal_name": "Wood_Wall",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Wall Angled",
+    "internal_name": "Wood_Wall_Angled",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Wall Angled Alt",
+    "internal_name": "Wood_Wall_Angled_Alt",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Wall Half",
+    "internal_name": "Wood_Wall_Half",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Wall Peak",
+    "internal_name": "Wood_Wall_Peak",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Wall Window",
+    "internal_name": "Wood_Wall_Window",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Greenhouse Floor",
+    "internal_name": "Greenhouse_Floor",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Floor Small",
+    "internal_name": "Wood_Floor_Small",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Wood Pillar",
+    "internal_name": "Wood_Pillar",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Floor Small",
+    "internal_name": "Cottage_Floor_Small",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Pillar",
+    "internal_name": "Cottage_Pillar",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Pillar Foundation",
+    "internal_name": "Cottage_Pillar_Foundation",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Pillar Half",
+    "internal_name": "Cottage_Pillar_Half",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Roof",
+    "internal_name": "Cottage_Roof",
+    "quantity": 1,
+    "progressive": 0
+  },
+  {
+    "type": "Housing",
+    "name": "Cottage Roof Corner",
+    "internal_name": "Cottage_Roof_Corner",
+    "quantity": 1,
+    "progressive": 0
+  }
+]
