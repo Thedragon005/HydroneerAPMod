@@ -86,7 +86,7 @@ function ShopHooks:ProcessShopItems()
                 #enabledItems,
                 #enabledItems > 0 and table.concat(enabledItems, "\n  ") or "None")
         }
-        print(table.concat(output, "\n") .. "\n")
+        --print(table.concat(output, "\n") .. "\n")
     end)
 end
 

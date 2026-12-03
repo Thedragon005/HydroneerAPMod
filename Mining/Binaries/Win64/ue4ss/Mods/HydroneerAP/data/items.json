@@ -460,5 +460,579 @@
 		"internal_name": "BP_LogicWeightReader",
 		"quantity": 1,
 		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Logic Weight Reader",
+		"internal_name": "BP_LogicWeightReader",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Drill T1",
+		"internal_name": "BP_DrillT1",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Drill T2",
+		"internal_name": "BP_DrillT2",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Drill T3",
+		"internal_name": "BP_DrillT3",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Harvester T1",
+		"internal_name": "BP_HarvesterT1",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Harvester T2",
+		"internal_name": "BP_HarvesterT2",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Harvester T3",
+		"internal_name": "BP_HarvesterT3",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Water Filter Hook",
+		"internal_name": "BP_HookFilter",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pressure Gauge Hook",
+		"internal_name": "BP_HookPressureGauge",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Water Sprinkler Hook",
+		"internal_name": "BP_HookSprinkler",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Water Intake Booster T1",
+		"internal_name": "BP_HookT1IntakeBooster",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Water Intake Booster T22",
+		"internal_name": "BP_HookT2IntakeBooster",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Water Intake Booster T3",
+		"internal_name": "BP_HookT3IntakeBooster",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Water Valve Hook",
+		"internal_name": "BP_HookValve",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pipe Cork",
+		"internal_name": "BP_PipeCork",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Elbow Pipe T1",
+		"internal_name": "BP_PipeElbowT1",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Elbow Pipe T2",
+		"internal_name": "BP_PipeElbowT2",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Elbow Pipe T3",
+		"internal_name": "BP_PipeElbowT3",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pipe Intake T1",
+		"internal_name": "BP_PipeIntakeT1",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pipe Intake T2",
+		"internal_name": "BP_PipeIntakeT2",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pipe Intake T3",
+		"internal_name": "BP_PipeIntakeT3",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pipe Pressure Tank T1",
+		"internal_name": "BP_PipePressureTankT1",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pipe Pressure Tank T2",
+		"internal_name": "BP_PipePressureTankT2",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pipe Pressure Tank T3",
+		"internal_name": "BP_PipePressureTankT3",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Straight Pipe T1",
+		"internal_name": "BP_PipeStraightT1",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Straight Pipe T2",
+		"internal_name": "BP_PipeStraightT2",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Straight Pipe T3",
+		"internal_name": "BP_PipeStraightT3",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "T Pipe T1",
+		"internal_name": "BP_PipeTT1",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "T Pipe T2",
+		"internal_name": "BP_PipeTT2",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "T Pipe T3",
+		"internal_name": "BP_PipeTT3",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Fishing Pot",
+		"internal_name": "BP_ShelfFishingPot",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Fish Trophy",
+		"internal_name": "BP_ShelfFishTrophy",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Gold Head",
+		"internal_name": "BP_ShelfGoldHead",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Cushion Pedestal",
+		"internal_name": "BP_ShelfPlinth",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Rod Storage",
+		"internal_name": "BP_ShelfRodStorage",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Safe",
+		"internal_name": "BP_ShelfSafe",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Task Board",
+		"internal_name": "BP_ShelfTaskBoard",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Tool Tack",
+		"internal_name": "BP_ShelfToolRack",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Weapon Rack (Angled)",
+		"internal_name": "BP_ShelfWeaponRackAngled",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Weapon Rack (Curved)",
+		"internal_name": "BP_ShelfWeaponRackCurved",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Weapon Rack (Vertical)",
+		"internal_name": "BP_ShelfWeaponRackVertical",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Agile Cart",
+		"internal_name": "BP_AgileCart",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Fast Cart",
+		"internal_name": "BP_FastCart",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Wooden Cart",
+		"internal_name": "BP_WoodenCart",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Blacksmith Hammer",
+		"internal_name": "BP_BlacksmithHammer",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Brush",
+		"internal_name": "BP_Brush",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Bucket",
+		"internal_name": "BP_Bucket",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Gem Chisel",
+		"internal_name": "BP_ChiselGem",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Construction Hammer",
+		"internal_name": "BP_ConstructionHammer",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Crucible",
+		"internal_name": "BP_Crucible",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Fish Bucket",
+		"internal_name": "BP_FishBucket",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Magnet on a Stick",
+		"internal_name": "BP_MagnetOnAStick",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Mining Helmet",
+		"internal_name": "BP_MiningHelmet",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Mould",
+		"internal_name": "BP_Mould",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pan",
+		"internal_name": "BP_Pan",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pickaxe T1",
+		"internal_name": "BP_PickaxeT1",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pickaxe T2",
+		"internal_name": "BP_PickaxeT2",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Pickaxe T3",
+		"internal_name": "BP_PickaxeT3",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Ore Vein Detector Helmet",
+		"internal_name": "BP_ProspectingHelmet",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Rake T1",
+		"internal_name": "BP_Rake",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Rake T2",
+		"internal_name": "BP_RakeT2",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Rake T3",
+		"internal_name": "BP_RakeT3",
+		"quantity": 1,
+		"progressive": 2
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Fishing Rod",
+		"internal_name": "BP_Rod",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Saw",
+		"internal_name": "BP_Saw",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Shovel T1",
+		"internal_name": "BP_ShovelT1",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Shovel T2",
+		"internal_name": "BP_ShovelT2",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Shovel T3",
+		"internal_name": "BP_ShovelT3",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "TNT (Throwable)",
+		"internal_name": "BP_ThrownTNT",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Repair Tool Bag",
+		"internal_name": "BP_ToolBag",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "World Map",
+		"internal_name": "BP_WorldMap",
+		"quantity": 1,
+		"progressive": 0
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Cooking Knife",
+		"internal_name": "BP_CookingKnife",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Cooking Pot",
+		"internal_name": "BP_CookingPot",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Beetroot Seed",
+		"internal_name": "BP_SeedBeetroot",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Broccoli Seed",
+		"internal_name": "BP_SeedBroccoli",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Carrot Seed",
+		"internal_name": "BP_SeedCarrot",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Corn Seed",
+		"internal_name": "BP_SeedCorn",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Onion Seed",
+		"internal_name": "BP_SeedOnion",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Tomato Seed",
+		"internal_name": "BP_SeedTomato",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Sickle",
+		"internal_name": "BP_Sickle",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Trowel",
+		"internal_name": "BP_Trowel",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Vegetable Basket",
+		"internal_name": "BP_VegetableBasket",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Watering Can",
+		"internal_name": "BP_WateringCan",
+		"quantity": 1,
+		"progressive": 1
     }
 ]
