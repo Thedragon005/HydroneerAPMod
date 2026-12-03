@@ -45,7 +45,7 @@ UnlockedShopItemsList = {
 	"BP_PipeIntakeT1_C",
 	"BP_PipeElbowT1_C",
 	"BP_PipeStraightT1_C",
-	"Concrete Floor"
+	"Concrete_Floor"
 }
 
 APItemToClass = {

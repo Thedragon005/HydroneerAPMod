@@ -86,7 +86,7 @@ function ShopHooks:ProcessShopItems()
                 #enabledItems,
                 #enabledItems > 0 and table.concat(enabledItems, "\n  ") or "None")
         }
-        print(table.concat(output, "\n") .. "\n")
+        --print(table.concat(output, "\n") .. "\n")
     end)
 end
 
@@ -98,7 +98,7 @@ function ShopHooks:LockItem(item, disabledList, enabledList)
 	
     local class = ClassOf(item)
 	if class == "BP_BuildFunctionless_C" then 
-		realclass = item.Name:ToString()
+		realclass = item.Name.ToString().Replace(" ", "_")
 	else
 		realclass = class
 	end
