@@ -98,7 +98,7 @@ function ShopHooks:LockItem(item, disabledList, enabledList)
 	
     local class = ClassOf(item)
 	if class == "BP_BuildFunctionless_C" then 
-		realclass = item.Name:ToString()
+		realclass = item.Name.ToString().Replace(" ", "_")
 	else
 		realclass = class
 	end
