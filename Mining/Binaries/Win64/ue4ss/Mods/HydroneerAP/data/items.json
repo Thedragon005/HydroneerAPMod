@@ -1034,5 +1034,12 @@
 		"internal_name": "BP_WateringCan",
 		"quantity": 1,
 		"progressive": 1
+    },
+	{ 
+		"type": "Shop Items",
+		"name": "Empty Soup Bowl",
+		"internal_name": "BP_EmptySoupBowl_C",
+		"quantity": 1,
+		"progressive": 1
     }
 ]
