@@ -75,7 +75,12 @@ function ShopHooks:ProcessShopItems()
                 end
             end
         end
-
+        for _, it in ipairs(FindAllOf("BP_VehicleStore_C") or {}) do
+            if it:IsValid() and not it:GetFullName():find("Default__", 1, true) then
+                local st = it.SpawnType
+                self:LockItem(it, disabledItems, enabledItems)
+            end
+        end
         -- Display Disabled first, then Enabled last
         --
 		local output = {
@@ -98,7 +103,7 @@ function ShopHooks:LockItem(item, disabledList, enabledList)
 	
     local class = ClassOf(item)
 	if class == "BP_BuildFunctionless_C" then 
-		realclass = item.Name.ToString().Replace(" ", "_")
+		realclass = item.Name:ToString():gsub(" ", "_")
 	else
 		realclass = class
 	end
