@@ -45,7 +45,9 @@ UnlockedShopItemsList = {
 	"BP_PipeIntakeT1_C",
 	"BP_PipeElbowT1_C",
 	"BP_PipeStraightT1_C",
-	"Concrete_Floor"
+	"Concrete_Floor",
+	"BP_VehicleStore_2",
+	"BP_VehicleStore4"
 }
 
 APItemToClass = {

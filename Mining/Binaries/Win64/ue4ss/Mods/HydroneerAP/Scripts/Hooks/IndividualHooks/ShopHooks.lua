@@ -51,6 +51,18 @@ local PAWN_RESPONSE_BY_LOCKED = {
     [false] = 2, -- ECR_Block
 }
 
+local STORE_TO_VEHICLE = {
+    BP_VehicleStore_2   = "Hydro Truck Mk.I",
+    BP_VehicleStore2    = "Hydro Truck Mk.II",
+    BP_VehicleStore3    = "Hydro Truck Mk.II",
+    BP_VehicleStore4    = "Hydro Truck Mk.II",
+    BP_VehicleStore5    = "Hydro Quad",
+    BP_VehicleStore6    = "Hydro Roller",
+    BP_VehicleStore7_2  = "Hydro Cropper",
+    BP_VehicleStore8_2  = "Hydro Mole",
+    BP_VehicleStore9    = "Hydro Prospector",
+}
+
 ---Register all battle hooks
 ---@param hookManager HookManager
 ---@param dependencies table
@@ -75,6 +87,16 @@ function ShopHooks:ProcessShopItems()
                 end
             end
         end
+		
+		for _, st in ipairs(FindAllOf("BP_VehicleStore_C") or {}) do
+			if st:IsValid() and not st:GetFullName():find("Default__", 1, true) then
+				print(st:GetFName():ToString())
+				local vehicle = st:GetFName():ToString()
+				if vehicle then
+					self:LockItem(st, disabledList, enabledList, vehicle)
+				end
+			end
+		end
 
         -- Display Disabled first, then Enabled last
         --
@@ -90,18 +112,39 @@ function ShopHooks:ProcessShopItems()
     end)
 end
 
-function ShopHooks:LockItem(item, disabledList, enabledList)
-	if item and type(item.get) == "function" then
+local received = {}   -- [vehicle] = true, remembered so a level reload doesn't re-lock them
+
+local function SetStoreActive(store, active)
+    if not (store and store:IsValid()) then return end
+    store:SetActorHiddenInGame(not active)
+    store:SetActorEnableCollision(active)
+end
+
+function ShopHooks:OnVehicleReceived(vehicle)   -- e.g. "Tractor"
+    UnlockedShopItemsList = UnlockedShopItemsList or {}
+    if not TableHelpers.Contains(UnlockedShopItemsList, vehicle) then
+        table.insert(UnlockedShopItemsList, vehicle)
+    end
+    ExecuteInGameThread(function()
+        self:RefreshVehicleStores()
+    end)
+end
+
+function ShopHooks:LockItem(item, disabledList, enabledList, keyOverride)
+    if item and type(item.get) == "function" then
         item = item:get()
     end
     if not (item and item:IsValid()) then return end
-	
+
     local class = ClassOf(item)
-	if class == "BP_BuildFunctionless_C" then 
-		realclass = item.Name.ToString().Replace(" ", "_")
-	else
-		realclass = class
-	end
+    local realclass
+    if keyOverride then
+        realclass = keyOverride
+    elseif class == "BP_BuildFunctionless_C" then
+        realclass = item.Name:ToString():gsub(" ", "_")
+    else
+        realclass = class
+    end
 	
 	local isLocked = not TableHelpers.Contains(UnlockedShopItemsList or {}, realclass)
     local pawnResponse = PAWN_RESPONSE_BY_LOCKED[isLocked]
