@@ -90,7 +90,6 @@ function ShopHooks:ProcessShopItems()
 		
 		for _, st in ipairs(FindAllOf("BP_VehicleStore_C") or {}) do
 			if st:IsValid() and not st:GetFullName():find("Default__", 1, true) then
-				print(st:GetFName():ToString())
 				local vehicle = st:GetFName():ToString()
 				if vehicle then
 					self:LockItem(st, disabledList, enabledList, vehicle)
