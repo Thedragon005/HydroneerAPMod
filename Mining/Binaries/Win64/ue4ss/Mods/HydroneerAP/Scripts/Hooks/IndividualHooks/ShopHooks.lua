@@ -78,15 +78,6 @@ function ShopHooks:ProcessShopItems()
     ExecuteInGameThread(function()
         local disabledItems = {}
         local enabledItems = {}
-
-        for _, it in ipairs(FindAllOf("BP_ParentItem_C") or {}) do
-            if it:IsValid() and not it:GetFullName():find("Default__", 1, true) then
-                local st = it.SpawnType
-                if st == SPAWN_STORE then
-                    self:LockItem(it, disabledItems, enabledItems)
-                end
-            end
-        end
 		
 		for _, st in ipairs(FindAllOf("BP_VehicleStore_C") or {}) do
 			if st:IsValid() and not st:GetFullName():find("Default__", 1, true) then
