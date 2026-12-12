@@ -2,8 +2,8 @@
   {
     "type": "Vehicle Store",
     "name": "Hydro Truck Mk.I",
-    "internal_name": "BP_VehicleStore_2"
+    "internal_name": "BP_VehicleStore_2",
     "quantity": 1,
     "progressive": 3
-  }, 
+  }
 ]
