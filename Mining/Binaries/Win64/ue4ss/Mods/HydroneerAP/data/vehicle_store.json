@@ -11,55 +11,55 @@
     "name": "Hydro Truck Mk.II",
     "internal_name": "BP_VehicleStore2",
     "quantity": 1,
-    "progressive": 3
+    "progressive": 2
   },
   {
     "type": "Vehicle Store",
     "name": "Hydro Truck Mk.II",
     "internal_name": "BP_VehicleStore3",
     "quantity": 1,
-    "progressive": 3
+    "progressive": 2
   },
   {
     "type": "Vehicle Store",
     "name": "Hydro Truck Mk.II",
     "internal_name": "BP_VehicleStore4",
     "quantity": 1,
-    "progressive": 3
+    "progressive": 2
   },
   {
     "type": "Vehicle Store",
     "name": "Hydro Quad",
     "internal_name": "BP_VehicleStore5",
     "quantity": 1,
-    "progressive": 3
+    "progressive": 2
   },
   {
     "type": "Vehicle Store",
     "name": "Hydro Roller",
     "internal_name": "BP_VehicleStore6",
     "quantity": 1,
-    "progressive": 3
+    "progressive": 0
   },
   {
     "type": "Vehicle Store",
     "name": "Hydro Cropper",
     "internal_name": "BP_VehicleStore7_2",
     "quantity": 1,
-    "progressive": 3
+    "progressive": 2
   },
   {
     "type": "Vehicle Store",
     "name": "Hydro Mole",
     "internal_name": "BP_VehicleStore8_2",
     "quantity": 1,
-    "progressive": 3
+    "progressive": 2
   },
   {
     "type": "Vehicle Store",
     "name": "Hydro Prospector",
     "internal_name": "BP_VehicleStore9",
     "quantity": 1,
-    "progressive": 3
+    "progressive": 2
   }
 ]
