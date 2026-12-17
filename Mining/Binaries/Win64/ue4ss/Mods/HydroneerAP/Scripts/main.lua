@@ -17,6 +17,7 @@ Utils      = require "Utils.index"
 --Commands   = require "Commands"
 
 Archipelago	= require "Archipelago"
+InGameUI 	= require "Archipelago.InGameUI"
 
 
 --Wait for main menu ????????????? Mod is failing at first now
