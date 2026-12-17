@@ -5,8 +5,9 @@ local StatsUI = { widget = nil, text = nil, visible = false, looping = false }
 -- Fixed display order (pairs() order is random in Lua)
 local SECTIONS = {
     { title = "ORES",    dict = "GlobalOreDict",
-      keys = { "OreIron", "OreGold", "OreCloutium", "OreCorestone", "OreScrap", "OreShard",
-               "GemSaphire", "GemRuby", "GemEmerald", "GemDiamond", "GemOnyx" } },
+      keys = { "OreIron", "OreGold", "OreCloutium", "OreCorestone", "OreScrap", "OreShard" } },
+	{ title = "GEMS",    dict = "GlobalOreDict",
+      keys = { "GemSaphire", "GemRuby", "GemEmerald", "GemDiamond", "GemOnyx" } },
     { title = "VEGGIES", dict = "GlobalVeggiesDict",
       keys = { "Tomato", "Carrot", "Corn", "Onion", "Broccoli", "Beetroot" } },
     { title = "QUESTS",  dict = "GlobalQuestDict",
@@ -50,7 +51,7 @@ function StatsUI:Build()
     local slot = canvas:AddChildToCanvas(border)
     slot:SetAnchors({ Minimum = { X = 1, Y = 0 }, Maximum = { X = 1, Y = 0 } })  -- top-right corner
     slot:SetAlignment({ X = 1, Y = 0 })
-    slot:SetPosition({ X = -20, Y = 20 })
+    slot:SetPosition({ X = -20, Y = 60 })
     local okAuto = pcall(function() slot:SetAutoSize(true) end)
     if not okAuto then slot:SetSize({ X = 260, Y = 560 }) end
 
