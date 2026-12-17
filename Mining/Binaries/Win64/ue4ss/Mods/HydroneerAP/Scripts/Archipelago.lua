@@ -6,17 +6,18 @@ local ConnectUI = { widget = nil, fields = {}, dismissed = false }
 local FIELD_HEIGHT = 40
 local FIELD_FONT_SIZE = 20
 
-local function IsInGame()
-    local gm = GetGM()
-    return gm ~= nil and gm["InGame?"] == true
-end
-
+HooksRegistered = false
 
 local function GetGM()
     local gm = FindFirstOf("GM_Hydroneer_C")
     if gm and gm:IsValid() and not gm:GetFullName():find("Default__", 1, true) then
         return gm
     end
+end
+
+local function IsInGame()
+    local gm = GetGM()
+    return gm ~= nil and gm["InGame?"] == true
 end
 
 local function QuerySlot()
@@ -41,6 +42,22 @@ local function GetSlotWhenReady(tries)
     end
 end
 
+local function RegisterHooks()
+	print("[HydroneerAP - Hooks] - Loading completed, registering hooks\n")
+	local ok, err = pcall(function() Hooks:Register() end)
+	HooksRegistered = true
+	if not ok then
+		print("[HydroneerAP - Hooks] - Hooks:Register failed: " .. tostring(err) .. "\n")
+	end
+end
+local function UnregisterHooks()
+	print("[HydroneerAP - Hooks] - Player exiting, removing hooks\n")
+	local ok, err = pcall(function() Hooks:Unregister() end)
+	HooksRegistered = false
+	if not ok then
+		print("[HydroneerAP - Hooks] - Hooks:Unregister failed: " .. tostring(err) .. "\n")
+	end
+end
 local function MainMenuHooks()
     -- Execute the hooking function if in-game, for debug maybe or AP-reconnection?
     ExecuteInGameThread(function()

@@ -19,24 +19,5 @@ Utils      = require "Utils.index"
 Archipelago	= require "Archipelago"
 InGameUI 	= require "Archipelago.InGameUI"
 
-HooksRegistered = false
-
 print("[HydroneerAP] Mod loaded!")
 Logger:initialize()   -- sets logFile so Logger doesn't fall back to Debug.print
-
-local function RegisterHooks()
-	print("[HydroneerAP - Hooks] - Loading completed, registering hooks\n")
-	local ok, err = pcall(function() Hooks:Register() end)
-	HooksRegistered = true
-	if not ok then
-		print("[HydroneerAP - Hooks] - Hooks:Register failed: " .. tostring(err) .. "\n")
-	end
-end
-local function UnregisterHooks()
-	print("[HydroneerAP - Hooks] - Player exiting, removing hooks\n")
-	local ok, err = pcall(function() Hooks:Unregister() end)
-	HooksRegistered = false
-	if not ok then
-		print("[HydroneerAP - Hooks] - Hooks:Unregister failed: " .. tostring(err) .. "\n")
-	end
-end
