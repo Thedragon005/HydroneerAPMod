@@ -6,6 +6,75 @@ local ConnectUI = { widget = nil, fields = {}, dismissed = false }
 local FIELD_HEIGHT = 40
 local FIELD_FONT_SIZE = 20
 
+local function MainMenuHooks()
+    -- Execute the hooking function if in-game, for debug maybe or AP-reconnection?
+    ExecuteInGameThread(function()
+        if HooksRegistered == false then
+            if IsInGame() then
+                RegisterHooks()
+                print(IsInGame())
+                GetSlotWhenReady()
+                SaveHooks:LoadGame()
+                ShopHooks:ProcessShopItems()
+            end
+        end
+    end)
+
+    ExecuteInGameThread(function()
+        RegisterHook(
+            "/Game/GM_Hydroneer.GM_Hydroneer_C:OnCompleted_3F15BCF84DC8092F8F59C584D5404462", -- Game finished creating
+            function(context, ...)
+                if HooksRegistered == false then
+                    if IsInGame() then
+                        RegisterHooks()
+                        print(IsInGame())
+                        GetSlotWhenReady()
+                        SaveHooks:LoadGame()
+                        ShopHooks:ProcessShopItems()
+                    end
+                end
+            end
+        )
+    end)
+
+    ExecuteInGameThread(function()
+        RegisterHook(
+            "/Game/GM_Hydroneer.GM_Hydroneer_C:OnCompleted_04443C294CDB96DED26005BF09499B5C", -- Game finished laoding
+            function(context, ...)
+                if HooksRegistered == false then
+                    if IsInGame() then
+                        RegisterHooks()
+                        print(IsInGame())
+                        GetSlotWhenReady()
+                        SaveHooks:LoadGame()
+                        ShopHooks:ProcessShopItems()
+                    end
+                end
+            end
+        )
+    end)
+    ExecuteInGameThread(function()
+        RegisterHook(
+            "/Game/BP_GameController.BP_GameController_C:ReceiveDestroyed",
+            function(context, ...)
+                UnregisterHooks()
+            end
+        )
+    end)
+    ExecuteInGameThread(function()
+        RegisterHook(
+            "/Game/UI/MainMenu/UI_Menu_SaveManager.UI_Menu_SaveManager_C:SaveSelected",
+            function(ctx, save)
+                local ok, s = pcall(function() return save:get():ToString() end)
+                if ok and s and s ~= "" then
+                    CurrentSlot = s
+                    print("Slot: " .. s .. "\n")
+                end
+            end
+        )
+    end)
+end
+
 local function AddRow(vbox, tree, label, default, isPassword)
     local text = New("TextBlock", tree)
     text:SetText(FText(label))
@@ -152,6 +221,7 @@ function ConnectUI:Connect()
         v.server, v.port, v.slot, v.password ~= "" and "yes" or "none"))
     -- call your Archipelago connect function here, then:
     -- SetConnected(true)
+    MainMenuHooks()
     self:Hide()
 end
 
