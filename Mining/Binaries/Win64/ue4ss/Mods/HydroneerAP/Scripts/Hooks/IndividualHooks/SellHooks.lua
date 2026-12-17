@@ -28,7 +28,7 @@ local DISCOVER_EVERY_ITEM = false   -- true = dump on every item, not just the f
 ---------------------------------------------------------------------------
 
 -- Quantity of each item sold, keyed by short name: { IronSword = 3, GoldRing = 1, ... }
-GlobalSoldItems = GlobalSoldItems or {}
+GlobalSoldDict = GlobalSoldDict or {}
 
 -- Last known sell-box contents, per jeweller instance (list of keys)
 local lastSnapshot = {}
@@ -64,11 +64,6 @@ end
 
 local function CheckWeight(weight)
     return weight ~= nil and weight >= MIN_WEIGHT
-end
-
-local function CountSold(key)
-    GlobalSoldItems[key] = (GlobalSoldItems[key] or 0) + 1
-    print("GlobalSoldItems updated : " .. key .. " => " .. TableHelpers.Dump(GlobalSoldItems[key]))
 end
 
 ---Dump a class's properties (and its parents') to learn what a sellable item exposes
@@ -199,7 +194,8 @@ function SellHooks:SpawnCash(context)
     lastSnapshot[key] = nil
 
     for _, name in ipairs(items) do
-        CountSold(name)
+        GlobalSoldDict[key] = (GlobalSoldDict[key] or 0) + 1
+        print("GlobalSoldDict updated : " .. key .. " => " .. TableHelpers.Dump(GlobalSoldDict[key]))
     end
     print("Sold " .. #items .. " craftables: " .. TableHelpers.Dump(items))
 end

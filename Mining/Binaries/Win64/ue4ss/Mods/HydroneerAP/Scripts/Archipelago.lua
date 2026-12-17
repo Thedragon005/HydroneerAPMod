@@ -6,6 +6,41 @@ local ConnectUI = { widget = nil, fields = {}, dismissed = false }
 local FIELD_HEIGHT = 40
 local FIELD_FONT_SIZE = 20
 
+local function IsInGame()
+    local gm = GetGM()
+    return gm ~= nil and gm["InGame?"] == true
+end
+
+
+local function GetGM()
+    local gm = FindFirstOf("GM_Hydroneer_C")
+    if gm and gm:IsValid() and not gm:GetFullName():find("Default__", 1, true) then
+        return gm
+    end
+end
+
+local function QuerySlot()
+    local lib = StaticFindObject("/Game/BPFL_Game.Default__BPFL_Game_C")
+    if not (lib and lib:IsValid()) then return nil end
+    local ctx = GetGM() or FindFirstOf("BP_GameState_C")
+    local out = {}
+    local ok = pcall(function() lib:GetRootSaveSlot(ctx, out) end)
+    if not ok or out.Slot == nil then return nil end
+    local ok2, s = pcall(function() return out.Slot:ToString() end)
+    if ok2 and s and s ~= "" then return s end
+    return nil
+end
+
+local function GetSlotWhenReady(tries)
+    local s = QuerySlot()
+    if s then CurrentSlot = s; print("Slot: " .. s); return end
+    if (tries or 0) < 20 then
+        ExecuteWithDelay(500, function() GetSlotWhenReady((tries or 0) + 1) end)
+    else
+        print("Slot not available after retries")
+    end
+end
+
 local function MainMenuHooks()
     -- Execute the hooking function if in-game, for debug maybe or AP-reconnection?
     ExecuteInGameThread(function()

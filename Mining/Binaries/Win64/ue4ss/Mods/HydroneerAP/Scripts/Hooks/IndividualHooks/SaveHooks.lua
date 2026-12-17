@@ -112,7 +112,7 @@ function SaveHooks:SaveGame(context)
 	local tmp = path .. ".tmp"
 
     -- write_file throws on failure, so pcall it
-    local ok, err = pcall(json.write_file, tmp, { ores = GlobalOreDict, quests = GlobalQuestDict, veggies = GlobalVeggiesDict})
+    local ok, err = pcall(json.write_file, tmp, { ores = GlobalOreDict, quests = GlobalQuestDict, veggies = GlobalVeggiesDict, sell = GlobalSoldDict})
     if not ok then
         print("Save failed: " .. tostring(err) .. "\n")
         return
@@ -151,6 +151,11 @@ function SaveHooks:LoadGame()
 	for k in pairs(GlobalVeggiesDict) do
 		GlobalVeggiesDict[k] = (data and data.veggies and tonumber(data.veggies[k])) or 0
 	end
+
+	for k in pairs(GlobalSoldDict) do
+		GlobalSoldDict[k] = (data and data.sell and tonumber(data.sell[k])) or 0
+	end
+
 	print("Loaded location counts from " .. path .. "\n")
 	---[[
 	print("Ores:"..TableHelpers.Dump(GlobalOreDict))
