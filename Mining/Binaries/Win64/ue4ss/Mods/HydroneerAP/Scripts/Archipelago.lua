@@ -182,8 +182,8 @@ function ConnectUI:Build()
     border:SetContent(vbox)
 
     self.fields.server   = AddRow(vbox, tree, "Server",              "archipelago.gg")
-    self.fields.port     = AddRow(vbox, tree, "Port",                "")
-    self.fields.slot     = AddRow(vbox, tree, "Slot name",           "")
+    self.fields.port     = AddRow(vbox, tree, "Port",                "55555")
+    self.fields.slot     = AddRow(vbox, tree, "Slot name",           "DragonKairi")
     self.fields.password = AddRow(vbox, tree, "Password (optional)", "", true)
 
     local row = New("HorizontalBox", tree)

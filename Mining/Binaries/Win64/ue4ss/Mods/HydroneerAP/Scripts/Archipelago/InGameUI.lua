@@ -55,6 +55,19 @@ function StatsUI:Build()
     if not okAuto then slot:SetSize({ X = 260, Y = 560 }) end
 
     local text = New("TextBlock", tree)
+	text:SetText(FText(BuildStatsText()))
+
+	local FONT_SIZE = 14
+	local ok = pcall(function() text.Font.Size = FONT_SIZE end)
+		if not ok then
+			pcall(function()
+			local f = text:GetFont()
+			f.Size = FONT_SIZE
+			text:SetFont(f)
+		end)
+	end
+
+border:SetContent(text)
     text:SetText(FText(BuildStatsText()))
     border:SetContent(text)
 
