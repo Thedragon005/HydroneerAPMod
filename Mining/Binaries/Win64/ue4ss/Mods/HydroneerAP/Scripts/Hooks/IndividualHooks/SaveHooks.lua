@@ -47,7 +47,14 @@ UnlockedShopItemsList = {
 	"BP_PipeStraightT1_C",
 	"Concrete_Floor",
 	"BP_VehicleStore_2",
-	"BP_VehicleStore4"
+	"BP_VehicleStore4",
+	"BP_VehicleStore2",
+	"BP_VehicleStore3",
+	"BP_VehicleStore5",
+	"BP_VehicleStore6",
+	"BP_VehicleStore7_2",
+	"BP_VehicleStore8_2",
+	"BP_VehicleStore9"
 }
 
 APItemToClass = {
