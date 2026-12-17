@@ -19,44 +19,7 @@ Utils      = require "Utils.index"
 Archipelago	= require "Archipelago"
 InGameUI 	= require "Archipelago.InGameUI"
 
-
---Wait for main menu ????????????? Mod is failing at first now
 HooksRegistered = false
-
-
-local function GetGM()
-    local gm = FindFirstOf("GM_Hydroneer_C")
-    if gm and gm:IsValid() and not gm:GetFullName():find("Default__", 1, true) then
-        return gm
-    end
-end
-
-local function QuerySlot()
-    local lib = StaticFindObject("/Game/BPFL_Game.Default__BPFL_Game_C")
-    if not (lib and lib:IsValid()) then return nil end
-    local ctx = GetGM() or FindFirstOf("BP_GameState_C")
-    local out = {}
-    local ok = pcall(function() lib:GetRootSaveSlot(ctx, out) end)
-    if not ok or out.Slot == nil then return nil end
-    local ok2, s = pcall(function() return out.Slot:ToString() end)
-    if ok2 and s and s ~= "" then return s end
-    return nil
-end
-
-local function GetSlotWhenReady(tries)
-    local s = QuerySlot()
-    if s then CurrentSlot = s; print("Slot: " .. s); return end
-    if (tries or 0) < 20 then
-        ExecuteWithDelay(500, function() GetSlotWhenReady((tries or 0) + 1) end)
-    else
-        print("Slot not available after retries")
-    end
-end
-
-local function IsInGame()
-    local gm = GetGM()
-    return gm ~= nil and gm["InGame?"] == true
-end
 
 print("[HydroneerAP] Mod loaded!")
 Logger:initialize()   -- sets logFile so Logger doesn't fall back to Debug.print
