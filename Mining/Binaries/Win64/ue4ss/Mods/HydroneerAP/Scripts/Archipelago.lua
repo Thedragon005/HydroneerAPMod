@@ -58,20 +58,23 @@ local function UnregisterHooks()
 		print("[HydroneerAP - Hooks] - Hooks:Unregister failed: " .. tostring(err) .. "\n")
 	end
 end
-local function MainMenuHooks()
-    -- Execute the hooking function if in-game, for debug maybe or AP-reconnection?
-    ExecuteInGameThread(function()
-        if HooksRegistered == false then
-            if IsInGame() then
-                RegisterHooks()
-                print(IsInGame())
-                GetSlotWhenReady()
-                SaveHooks:LoadGame()
-                ShopHooks:ProcessShopItems()
-            end
-        end
-    end)
 
+-- Execute the hooking function if in-game, for debug maybe or AP-reconnection?
+--[[
+ExecuteInGameThread(function()
+    if HooksRegistered == false then
+        if IsInGame() then
+            RegisterHooks()
+            print(IsInGame())
+            GetSlotWhenReady()
+            SaveHooks:LoadGame()
+            ShopHooks:ProcessShopItems()
+        end
+    end
+end)
+--]]
+
+local function MainMenuHooks()
     ExecuteInGameThread(function()
         RegisterHook(
             "/Game/GM_Hydroneer.GM_Hydroneer_C:OnCompleted_3F15BCF84DC8092F8F59C584D5404462", -- Game finished creating

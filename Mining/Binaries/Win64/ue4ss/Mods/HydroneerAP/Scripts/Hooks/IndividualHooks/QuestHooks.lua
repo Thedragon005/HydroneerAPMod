@@ -39,6 +39,17 @@ end
 local function ClassName(obj)
     return obj:GetClass():GetFName():ToString()      -- e.g. "BP_UncutRuby_C"
 end
+
+local CompletedTasks = {}  -- [taskKey] = true
+
+local function TaskKey(task)
+    if not (task and task:IsValid()) then return nil end
+    local id = ""
+    local ok, v = pcall(function() return task.TaskID:ToString() end)
+    if ok and v then id = v end
+    return task:GetFullName() .. "|" .. id
+end
+
 local function GetNPCInfo(NPC)
 		local note = NPC.RequestNote
         local task = NPC.Task
@@ -73,24 +84,31 @@ end
 --When a quest is completed but not reward claimed, it will linger and count again
 function QuestHooks:Register(hookManager, dependencies)
     local logger = dependencies.logger
-	--[[
 	hookManager:Register(
-        "/Game/Joe_Characters/BP/NPC/Requests/C_Task.C_Task_C:Complete",
-        function(context, ...)
-			self:CompleteQuest(context,...)
-			--self.dumpProps(context, ...)
-        end,
-       "Quest - CompleteQuest"
+    "/Game/Joe_Characters/BP/NPC/Requests/C_Task.C_Task_C:Complete",
+    function(context, ...)
+        local key = TaskKey(context:get())
+        if key then
+            CompletedTasks[key] = true
+            print("Task marked completed: " .. key)
+        end
+    end,
+    "Quest - MarkTaskCompleted"
     )
-	hookManager:Register(
-        "/Game/Joe_Characters/BP/NPC/BP_NPC.BP_NPC_C:DestroyRequestNote",
-        function(context, ...)
-			self:CompleteQuest(context,...)
-			--self.dumpProps(context, ...)
-        end,
-       "Quest - CompleteQuest"
+
+    local function ResetTask(context, ...)
+        local key = TaskKey(context:get())
+        if key then CompletedTasks[key] = nil end
+    end
+
+    hookManager:Register(
+        "/Game/Joe_Characters/BP/NPC/Requests/C_Task.C_Task_C:ActivateNewTask",
+        ResetTask, "Quest - ResetOnActivate"
     )
-	--]]
+    hookManager:Register(
+        "/Game/Joe_Characters/BP/NPC/Requests/C_Task.C_Task_C:ReactivateTask",
+        ResetTask, "Quest - ResetOnReactivate"
+    )
 	hookManager:Register(
         "/Game/Joe_Characters/BP/NPC/BP_NPC.BP_NPC_C:ClearRequest", --ClearRequest
         function(context, ...)
@@ -98,6 +116,25 @@ function QuestHooks:Register(hookManager, dependencies)
         end,
        "Quest - CompleteQuest"
     )
+    --[[
+    ]RegisterKeyBind(Key.F8, function()
+        ExecuteInGameThread(function()
+            local npcs = FindAllOf("BP_NPC_C")
+            if not npcs then return end
+            for _, npc in pairs(npcs) do
+                if npc and npc:IsValid() and npc["HasRequest?"] then
+                    local t = npc.Task
+                    if t and t:IsValid() then
+                        print("Forcing CancelRequest on " .. npc:GetFullName())
+                        npc:CancelRequest()
+                        return
+                    end
+                end
+            end
+            print("No NPC with an active request found")
+        end)
+    end)
+    --]]
     logger:info("Quest hooks registered")
 	print("Quest hooks registered")
 end
@@ -109,6 +146,13 @@ function QuestHooks:CompleteQuest(context,...)
 
 	
 	local NPC_Info = GetNPCInfo(NPC)
+	local task = NPC_Info.task
+    local key = TaskKey(task)
+    if not key or not CompletedTasks[key] then
+        print("Request cleared without completion (abandoned): " .. tostring(key))
+        return
+    end
+    CompletedTasks[key] = nil
 	print(NPC_Info.task:GetFullName())
 	local taskClass = ClassName(NPC_Info.task)
 	print(taskClass)
@@ -128,26 +172,7 @@ function QuestHooks:CompleteQuest(context,...)
 		print("Quest done of type :" .. short)
 		CountQuest(short,npcClass)
 	end
-	
-	-- King's quest dropping request does not open the door !!!
-	-- Maybe look into Unique requests to trigger the flag??
-	--[[
-	ExecuteWithDelay(1000, function()
-		ExecuteInGameThread(function()
-			print(npcClass)
-			local controller = FindSpecificNPC(npcClass)
-			print(controller:GetFullName())
-			if controller and controller:IsValid() then
-				--controller:DropItem()
-				--controller:ClearRequest()
-				--local test = controller:FindRequestNote()
-				--print(test:GetFName())
-				print("Dropping!")
-			end
-			
-		end)
-	end)
-	--]]
+
 end
 
 return QuestHooks
