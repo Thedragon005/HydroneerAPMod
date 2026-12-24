@@ -31,12 +31,6 @@ UnlockedShopItemsList = {
 	"BP_VehicleStore9"
 }
 
-APItemToClass = {
-	"BP_PipeIntakeT1_C",
-	"BP_PipeElbowT1_C",
-	"BP_PipeStraightT1_C"
-	
-}
 ---Register all save hooks
 ---@param hookManager HookManager
 ---@param dependencies table
