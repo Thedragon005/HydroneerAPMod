@@ -69,4 +69,77 @@ function VeggiesHooks:GrowVeggies(context)
 
 end
 
+local CAVE_PATH = "/Game/WorldObj/WorldComposition/BP_Cave.BP_Cave_C"
+local hooked = false
+
+RegisterKeyBind(Key.F8, function()
+    ExecuteInGameThread(function()
+        local cave = FindFirstOf("BP_Cave_C")
+        if not (cave and cave:IsValid()) then return end
+        cave:GetClass():ForEachProperty(function(p)
+            local name = p:GetFName():ToString()
+            local ok, v = pcall(function() return cave[name] end)
+            local shown = tostring(v)
+            if ok and type(v) == "userdata" and v.IsValid and v:IsValid() then
+                shown = v:GetFullName()
+            end
+            print("  " .. name .. " = " .. shown .. "\n")
+        end)
+    end)
+end)
+
+local CAVE_PATH = "/Game/WorldObj/WorldComposition/BP_Cave.BP_Cave_C"
+
+GlobalRelicDict = GlobalRelicDict or {}   -- [className] = true, each relic type counted once
+local caveOpenedSent = false
+local hooked = false
+
+local function OnNewRelic(className)
+    print("[Relic] New relic placed: " .. className .. "\n")
+    -- send your Archipelago location check here, e.g. SendLocationCheck(className)
+end
+
+local function ScanCave(cave)
+    if not (cave and cave:IsValid()) then return end
+
+    for i = 1, 4 do
+        local ok, relic = pcall(function() return cave["Relic" .. i] end)
+        if ok and relic and relic:IsValid() then
+            local class = relic:GetClass():GetFName():ToString()
+            if not GlobalRelicDict[class] then
+                GlobalRelicDict[class] = true
+                OnNewRelic(class)
+            end
+        end
+    end
+
+    local okOpen, opened = pcall(function() return cave["Opened?"] end)
+    if okOpen and opened == true and not caveOpenedSent then
+        caveOpenedSent = true
+        print("[Relic] Secret door opened\n")
+        -- send your "door opened" check here
+    end
+end
+
+local function OnRelicEntered(self)
+    local cave = self:get()
+    ExecuteWithDelay(300, function()          -- let the Blueprint store the relic first
+        ExecuteInGameThread(function() ScanCave(cave) end)
+    end)
+end
+
+-- BP_Cave may not be loaded at startup, so retry until the hook registers
+LoopAsync(2000, function()
+    if hooked then return true end
+    ExecuteInGameThread(function()
+        if hooked then return end
+        local ok = pcall(RegisterHook, CAVE_PATH .. ":NewRelicEntered", function() end, OnRelicEntered)
+        if ok then
+            hooked = true
+            print("[Cave] hook registered\n")
+        end
+    end)
+    return false
+end)
+
 return VeggiesHooks
