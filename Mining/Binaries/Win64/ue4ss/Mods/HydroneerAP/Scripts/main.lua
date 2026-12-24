@@ -2,7 +2,7 @@
 -- Created by UE4SS Lua Debugger
 Logger     = require "Logger"
 Hooks      = require "Hooks.index"
---Data       = require "Data"
+Data       = require "Data"
 --Debug      = require "Archipelago.Debug"
 --Storage    = require "Storage.index" ---@type Storage
 --Inventory  = require "Game.Inventory"
