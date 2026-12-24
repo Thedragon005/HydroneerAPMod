@@ -16,14 +16,24 @@ function ItemReceiver:ReceiveItem(item_data)
         return false
     end
 
-    -- Handle different item types
-    if local_item_data.type == "Area" then
-        return self:HandleAreaItem(local_item_data)
+    if local_item_data.type == "Shop Item" then
+        local ShopItemHandler = require("Archipelago.Facade.ShopItemHandler")
+        return ShopItemHandler:Handle(local_item_data)
     end
 
-    if local_item_data.type == "Exploration capacities" then
-        local CapacityHandler = require("Archipelago.Facade.CapacityHandler")
-        return CapacityHandler:Handle(local_item_data)
+    if local_item_data.type == "Functionless" then
+        local FunctionlessHandler = require("Archipelago.Facade.FunctionlessHandler")
+        return FunctionlessHandler:Handle(local_item_data)
+    end
+
+    if local_item_data.type == "Vehicule Store" then
+        local VehiculeHandler = require("Archipelago.Facade.VehiculeHandler")
+        return VehiculeHandler:Handle(local_item_data)
+    end
+
+    if local_item_data.type == "Relic" then
+        local RelicHandler = require("Archipelago.Facade.RelicHandler")
+        return RelicHandler:Handle(local_item_data)
     end
 
     if local_item_data.type == "Trap" then
@@ -31,20 +41,16 @@ function ItemReceiver:ReceiveItem(item_data)
         return TrapHandler:Handle(local_item_data)
     end
 
-    if local_item_data.type == "Character" then
-        return self:HandleCharacterItem(local_item_data)
-    end
-
     if local_item_data.type == "Other" then
         return self:HandleOtherItem(local_item_data)
     end
 
     -- Handle gear items (Weapon, Picto, etc.)
-    local level = self:GetLevelItem(local_item_data.type, item_data["id"])
+    --local level = self:GetLevelItem(local_item_data.type, item_data["id"])
 
-    if Inventory:AddItem(local_item_data.internal_name, local_item_data.quantity, level) then
-        return true
-    end
+    --if Inventory:AddItem(local_item_data.internal_name, local_item_data.quantity, level) then
+    --    return true
+    --end
 
     return false
 end
@@ -102,45 +108,6 @@ function ItemReceiver:HandleCharacterItem(item_data)
     if not ok then Logger:error("ItemReceiver:HandleCharacterItem when trying to unlock " .. internal_name) end
 
     return true
-end
-
----Get the level of an item based on gear scaling options
----@param gear_type string Type of gear (Weapon, Picto)
----@param id integer Item ID
----@return integer level Item level
-function ItemReceiver:GetLevelItem(gear_type, id)
-    local function FindIDinTable(t)
-        for i, v in ipairs(t) do
-            if id == v then
-                return math.ceil(CONSTANTS.CONFIG.MAX_LEVEL_GEAR * i / #t)
-            end
-        end
-        return 15
-    end
-
-    local level = 15
-    if  ArchipelagoState.options.gear_scaling == CONSTANTS.CONFIG.OPTIONS.GEAR_SCALING.SPHERE_PLACEMENT or
-        ArchipelagoState.options.gear_scaling == CONSTANTS.CONFIG.OPTIONS.GEAR_SCALING.BALANCED_RANDOM then
-        if gear_type == "Picto" then
-            level = FindIDinTable(ArchipelagoState.pictos_data)
-        elseif gear_type == "Weapon" then
-            level = FindIDinTable(ArchipelagoState.weapons_data)
-        end
-    elseif ArchipelagoState.options.gear_scaling == 1 then
-        local percent = 0
-        percent = (Storage.pictosIndex + Storage.weaponsIndex) / (CONSTANTS.CONFIG.NUMBER_OF_PICTOS + CONSTANTS.CONFIG.NUMBER_OF_WEAPONS)
-        if gear_type == "Picto" then
-            Storage.pictosIndex = Storage.pictosIndex + 1
-        elseif gear_type == "Weapon" then
-            Storage.weaponsIndex = Storage.weaponsIndex + 1
-        end
-
-        level = math.ceil(CONSTANTS.CONFIG.MAX_LEVEL_GEAR * percent)
-    elseif ArchipelagoState.options.gear_scaling == 3 then
-        level = math.random(1, CONSTANTS.CONFIG.MAX_LEVEL_GEAR)
-    end
-
-    return level
 end
 
 return ItemReceiver

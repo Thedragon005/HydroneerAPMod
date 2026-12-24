@@ -26,10 +26,10 @@ Config.defaults = {
     password = "",
 
     -- AP configuration
-    gameName      = "Clair Obscur Expedition 33",
+    gameName      = "Hyroneer",
     itemsHandling = 7,
     tags          = { "Lua-APClientPP" },
-    version       = {0, 5, 4},
+    version       = {0, 0, 1},
 
     -- Features
     deathlink = false,
