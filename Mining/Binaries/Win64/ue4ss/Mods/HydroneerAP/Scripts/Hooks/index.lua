@@ -11,7 +11,7 @@ local QuestHooks     = require "Hooks.IndividualHooks.QuestHooks"
 --local OtherHooks     = require "Hooks.IndividualHooks.OtherHooks"
 ShopHooks      = require "Hooks.IndividualHooks.ShopHooks"
 local DirtHooks      = require "Hooks.IndividualHooks.DirtHooks"
-local OverridePickUpHooks      = require "Hooks.IndividualHooks.OverridePickUpHooks"
+--local OverridePickUpHooks      = require "Hooks.IndividualHooks.OverridePickUpHooks"
 local VeggiesHooks		= require "Hooks.IndividualHooks.VeggiesHooks"
 local ParcelHooks		= require "Hooks.IndividualHooks.ParcelHooks"
 local SellHooks		= require "Hooks.IndividualHooks.SellHooks"
@@ -60,7 +60,7 @@ function Hooks:Register()
     ShopHooks:Register(hookManager, dependencies)
     --ParcelHooks:Register(hookManager, dependencies)
     DirtHooks:Register(hookManager, dependencies)
-	OverridePickUpHooks:Register(hookManager, dependencies)
+--	OverridePickUpHooks:Register(hookManager, dependencies)
 	VeggiesHooks:Register(hookManager, dependencies)
     --end
     -- OtherHooks:Register(hookManager, dependencies)
