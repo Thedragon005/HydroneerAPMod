@@ -1,356 +1,253 @@
-local function UMG(name) return StaticFindObject("/Script/UMG." .. name) end
-local function New(className, outer) return StaticConstructObject(UMG(className), outer) end
+---Archipelago Facade
+---Main interface between the game and Archipelago
+local ArchipelagoState = require("Archipelago.ArchipelagoState")
+local Facade = require("Archipelago.Facade.index")
 
-local ConnectUI = { widget = nil, fields = {}, dismissed = false }
+---@class Archipelago : ArchipelagoState
+local Archipelago = ArchipelagoState
 
-local FIELD_HEIGHT = 40
-local FIELD_FONT_SIZE = 20
-
-HooksRegistered = false
-
-local function GetGM()
-    local gm = FindFirstOf("GM_Hydroneer_C")
-    if gm and gm:IsValid() and not gm:GetFullName():find("Default__", 1, true) then
-        return gm
+---Check if connected to AP server
+---@return boolean connected
+function Archipelago:IsConnected()
+    if not self.apSystem then
+        return false
     end
+    return self.apSystem:IsConnected()
 end
 
-local function IsInGame()
-    local gm = GetGM()
-    return gm ~= nil and gm["InGame?"] == true
+function Archipelago:IsInitialized()
+    return self:CanReceiveItems() and Storage:Get("initialized")
 end
 
-local function QuerySlot()
-    local lib = StaticFindObject("/Game/BPFL_Game.Default__BPFL_Game_C")
-    if not (lib and lib:IsValid()) then return nil end
-    local ctx = GetGM() or FindFirstOf("BP_GameState_C")
-    local out = {}
-    local ok = pcall(function() lib:GetRootSaveSlot(ctx, out) end)
-    if not ok or out.Slot == nil then return nil end
-    local ok2, s = pcall(function() return out.Slot:ToString() end)
-    if ok2 and s and s ~= "" then return s end
-    return nil
-end
-
-local function GetSlotWhenReady(tries)
-    local s = QuerySlot()
-    if s then CurrentSlot = s; print("Slot: " .. s); return end
-    if (tries or 0) < 20 then
-        ExecuteWithDelay(500, function() GetSlotWhenReady((tries or 0) + 1) end)
-    else
-        print("Slot not available after retries")
+---Get player information
+---@return table playerInfo Player information from AP
+function Archipelago:GetPlayer()
+    if not self.apSystem then
+        return {}
     end
+    
+    return self.apSystem:GetClient():GetPlayerInfo()
 end
 
-local function RegisterHooks()
-	print("[HydroneerAP - Hooks] - Loading completed, registering hooks\n")
-	local ok, err = pcall(function() Hooks:Register() end)
-	HooksRegistered = true
-	if not ok then
-		print("[HydroneerAP - Hooks] - Hooks:Register failed: " .. tostring(err) .. "\n")
-	end
-end
-local function UnregisterHooks()
-	print("[HydroneerAP - Hooks] - Player exiting, removing hooks\n")
-	local ok, err = pcall(function() Hooks:Unregister() end)
-	HooksRegistered = false
-	if not ok then
-		print("[HydroneerAP - Hooks] - Hooks:Unregister failed: " .. tostring(err) .. "\n")
-	end
-end
-
--- Execute the hooking function if in-game, for debug maybe or AP-reconnection?
---[[
-ExecuteInGameThread(function()
-    if HooksRegistered == false then
-        if IsInGame() then
-            RegisterHooks()
-            print(IsInGame())
-            GetSlotWhenReady()
-            SaveHooks:LoadGame()
-            ShopHooks:ProcessShopItems()
-        end
-    end
-end)
---]]
-
-local function MainMenuHooks()
-    ExecuteInGameThread(function()
-        RegisterHook(
-            "/Game/GM_Hydroneer.GM_Hydroneer_C:OnCompleted_3F15BCF84DC8092F8F59C584D5404462", -- Game finished creating
-            function(context, ...)
-                if HooksRegistered == false then
-                    if IsInGame() then
-                        RegisterHooks()
-                        print(IsInGame())
-                        GetSlotWhenReady()
-                        SaveHooks:LoadGame()
-                        ShopHooks:ProcessShopItems()
-                    end
-                end
-            end
-        )
-    end)
-
-    ExecuteInGameThread(function()
-        RegisterHook(
-            "/Game/GM_Hydroneer.GM_Hydroneer_C:OnCompleted_04443C294CDB96DED26005BF09499B5C", -- Game finished laoding
-            function(context, ...)
-                if HooksRegistered == false then
-                    if IsInGame() then
-                        RegisterHooks()
-                        print(IsInGame())
-                        GetSlotWhenReady()
-                        SaveHooks:LoadGame()
-                        ShopHooks:ProcessShopItems()
-                    end
-                end
-            end
-        )
-    end)
-    ExecuteInGameThread(function()
-        RegisterHook(
-            "/Game/BP_GameController.BP_GameController_C:ReceiveDestroyed",
-            function(context, ...)
-                UnregisterHooks()
-            end
-        )
-    end)
-    ExecuteInGameThread(function()
-        RegisterHook(
-            "/Game/UI/MainMenu/UI_Menu_SaveManager.UI_Menu_SaveManager_C:SaveSelected",
-            function(ctx, save)
-                local ok, s = pcall(function() return save:get():ToString() end)
-                if ok and s and s ~= "" then
-                    CurrentSlot = s
-                    print("Slot: " .. s .. "\n")
-                end
-            end
-        )
-    end)
-end
-
-local function AddRow(vbox, tree, label, default, isPassword)
-    local text = New("TextBlock", tree)
-    text:SetText(FText(label))
-    vbox:AddChildToVerticalBox(text)
-
-    local box = New("EditableTextBox", tree)
-    box:SetText(FText(default or ""))
-    if isPassword then box:SetIsPassword(true) end
-
-    -- Font size: the property location depends on the engine version
-    local okFont = pcall(function() box.WidgetStyle.Font.Size = FIELD_FONT_SIZE end)
-    if not okFont then
-        pcall(function() box.WidgetStyle.TextStyle.Font.Size = FIELD_FONT_SIZE end)
-    end
-
-    -- Taller field
-    local sizeBox = New("SizeBox", tree)
-    pcall(function() sizeBox:SetMinDesiredHeight(FIELD_HEIGHT) end)
-    pcall(function() sizeBox:SetHeightOverride(FIELD_HEIGHT) end)
-    sizeBox:SetContent(box)
-
-    local slot = vbox:AddChildToVerticalBox(sizeBox)
-    pcall(function() slot:SetPadding({ Left = 0, Top = 0, Right = 0, Bottom = 8 }) end)
-
-    return box   -- still return the text box, so GetValues() keeps working
-end
-
-function ConnectUI:Build()
-    local pc = FindFirstOf("PlayerController")
-    if not (pc and pc:IsValid()) then return end
-
-    local widget = New("UserWidget", pc)
-    widget.WidgetTree = New("WidgetTree", widget)
-    local tree = widget.WidgetTree
-
-    local canvas = New("CanvasPanel", tree)
-    tree.RootWidget = canvas
-
-    -- Transparent black box, centered on screen
-    local border = New("Border", tree)
-    border:SetBrushColor({ R = 0, G = 0, B = 0, A = 0.75 })
-    border:SetPadding({ Left = 20, Top = 20, Right = 20, Bottom = 20 })
-
-    local slot = canvas:AddChildToCanvas(border)
-    slot:SetAnchors({ Minimum = { X = 0.5, Y = 0.5 }, Maximum = { X = 0.5, Y = 0.5 } })
-    slot:SetAlignment({ X = 0.5, Y = 0.5 })
-    slot:SetPosition({ X = -300, Y = 50 })
-    slot:SetAutoSize(false)
-	slot:SetSize({ X = 500, Y = 550 })
-	pcall(function() border:SetMinDesiredWidth(550) end)
-
-    local vbox = New("VerticalBox", tree)
-    border:SetContent(vbox)
-
-    self.fields.server   = AddRow(vbox, tree, "Server",              "archipelago.gg")
-    self.fields.port     = AddRow(vbox, tree, "Port",                "55555")
-    self.fields.slot     = AddRow(vbox, tree, "Slot name",           "DragonKairi")
-    self.fields.password = AddRow(vbox, tree, "Password (optional)", "", true)
-
-    local row = New("HorizontalBox", tree)
-	local rowSlot = vbox:AddChildToVerticalBox(row)
-	pcall(function() rowSlot:SetPadding({ Left = 0, Top = 10, Right = 0, Bottom = 0 }) end)
-
-local function AddButton(text, fill)
-    local btn = New("Button", tree)
-    pcall(function() btn:SetBackgroundColor({ R = 0.25, G = 0.25, B = 0.25, A = 1 }) end)
-
-    local label = New("TextBlock", tree)
-    label:SetText(FText(text))
-    btn:SetContent(label)
-
-    local bslot = row:AddChildToHorizontalBox(btn)
-    pcall(function()
-        bslot:SetPadding({ Left = 5, Top = 10, Right = 5, Bottom = 0 })
-        if fill then
-            bslot:SetSize({ SizeRule = 1, Value = 1 })   -- Fill: takes the leftover space
-        else
-            bslot:SetSize({ SizeRule = 0, Value = 1 })   -- Auto: only as wide as its text
-        end
-        bslot:SetHorizontalAlignment(fill and 0 or 3)    -- Fill / Right
-    end)
-    return btn
-end
-
-	self.connectBtn = AddButton("Connect", true)
-	self.vanillaBtn = AddButton("Vanilla", false)
-    vbox:AddChildToVerticalBox(hint)
-	
-    self.widget = widget
-end
-
-function ConnectUI:Show()
-    if self.dismissed then return end          -- Vanilla was chosen, don't reopen
-
-    if not (self.widget and self.widget:IsValid()) then self:Build() end
-
-    self.widget:AddToViewport(100)
-
-    local pc = FindFirstOf("PlayerController")
-    pc.bShowMouseCursor = true
-    pcall(function()
-        local lib = StaticFindObject("/Script/UMG.Default__WidgetBlueprintLibrary")
-        lib:SetInputMode_UIOnlyEx(pc, self.widget, 0, false)
-    end)
-end
-
-function ConnectUI:Hide()
-    if self.widget and self.widget:IsValid() then
-        self.widget:RemoveFromParent()
-        local pc = FindFirstOf("PlayerController")
-        pcall(function()
-            StaticFindObject("/Script/UMG.Default__WidgetBlueprintLibrary"):SetInputMode_GameOnly(pc)
-        end)
-    end
-end
-
-function ConnectUI:GetValues()
-    local function get(box) return box:GetText():ToString() end
-    return {
-        server   = get(self.fields.server),
-        port     = tonumber(get(self.fields.port)),
-        slot     = get(self.fields.slot),
-        password = get(self.fields.password),   -- "" if left empty
-    }
-end
-
-RegisterKeyBind(Key.F4, function()
-    ExecuteInGameThread(function()
-        if ConnectUI.widget and ConnectUI.widget:IsValid() and ConnectUI.widget:IsInViewport() then
-            ConnectUI:Hide()
-        else
-            ConnectUI:Show()
-        end
-    end)
-end)
-
-function ConnectUI:Connect()
-    local v = self:GetValues()
-    if v.server == "" or not v.port or v.slot == "" then
-        print("[Connect] Server, port and slot name are required\n")
+---Sync with AP server
+function Archipelago:Sync()
+    self.waitingForSync = true
+    if not self:CanReceiveItems() then
         return
     end
-    print(string.format("[Connect] %s:%d as %s (password: %s)\n",
-        v.server, v.port, v.slot, v.password ~= "" and "yes" or "none"))
-    -- call your Archipelago connect function here, then:
-    -- SetConnected(true)
-    MainMenuHooks()
-    self:Hide()
+    
+    if not self.apSystem then
+        return
+    end
+    
+    self.apSystem:GetClient():Sync()
+    self.waitingForSync = false
 end
 
-function ConnectUI:Vanilla()
-    print("[Vanilla] Playing without Archipelago\n")
-    self.dismissed = true
-    SetConnected(true)
-    self:Hide()
-end
-
--- Left click: fire whichever button the cursor is over
-RegisterKeyBind(Key.LEFT_MOUSE_BUTTON, function()
-    ExecuteInGameThread(function()
-        local w = ConnectUI.widget
-        if not (w and w:IsValid() and w:IsInViewport()) then return end
-
-        if ConnectUI.connectBtn:IsValid() and ConnectUI.connectBtn:IsHovered() then
-            ConnectUI:Connect()
-        elseif ConnectUI.vanillaBtn:IsValid() and ConnectUI.vanillaBtn:IsHovered() then
-            ConnectUI:Vanilla()
-        end
-    end)
-end)
-
-local connected = true   -- set to true once Archipelago has connected
-
--- widget variable names on UI_MainMenu_C
-local LOCKED_BUTTONS = {
-    "NewGameButton",
-    "TutorialButton",
-    "SaveManagerButton",
-}
-
-local originalEnabled = {}   -- remembers the game's own state for each button
-
-local function ApplyMenuLock(menu)
-    if not (menu and menu:IsValid()) then return end
-    local menuKey = menu:GetFullName()
-
-    for _, name in ipairs(LOCKED_BUTTONS) do
-        pcall(function()
-            local btn = menu[name]
-
-            local key = menuKey .. "|" .. name
-            if originalEnabled[key] == nil then
-                originalEnabled[key] = btn:GetIsEnabled()   -- e.g. Continue may be off when there's no save
-            end
-
-            if connected then
-                btn:SetIsEnabled(originalEnabled[key])      -- restore what the game wanted
-                btn:SetRenderOpacity(1.0)
-            else
-                btn:SetIsEnabled(false)
-                btn:SetRenderOpacity(0.4)
-            end
-        end)
+function Archipelago:SendAlreadyChecked()
+    local locations_already_checked = Storage:Get("locations_checked")
+    for i, v in ipairs(locations_already_checked) do
+        self:SendLocationCheckByID(v)
     end
 end
 
-NotifyOnNewObject("/Script/UMG.UserWidget", function(widget)
-    if widget:GetClass():GetFName():ToString() == "UI_MainMenu_C" then
-        ExecuteWithDelay(300, function()
-            ExecuteInGameThread(function() ApplyMenuLock(widget) end)
-        end)
+---Check if player can receive items
+---@return boolean canReceive
+function Archipelago:CanReceiveItems()
+    if not self:IsConnected() then
+        return false
     end
-end)
 
-function SetConnected(state)
-    connected = state
-    ExecuteInGameThread(function()
-        for _, menu in ipairs(FindAllOf("UI_MainMenu_C") or {}) do
-            if menu:IsValid() and not menu:GetFullName():find("Default__", 1, true) then
-                ApplyMenuLock(menu)
+    if not ClientBP then
+        return false
+    end
+
+    if not ClientBP:IsInitialized() then
+        return false
+    end
+
+    if ClientBP:IsMainMenu() then
+        return false
+    end
+
+    if not ClientBP:InLevel() then
+        return false
+    end
+    
+    return true
+end
+
+---Receive an item from Archipelago
+---@param item_data table Item data from AP
+---@return boolean success
+function Archipelago:ReceiveItem(item_data)
+    return Facade.ItemReceiver:ReceiveItem(item_data)
+end
+
+---Send a location check
+---@param location_name string Location name
+function Archipelago:SendLocationCheck(location_name)
+    Facade.LocationManager:SendLocationCheck(location_name, false)
+end
+
+function Archipelago:ForceSendLocationCheck(location_name)
+    Facade.LocationManager:SendLocationCheck(location_name, true)
+end
+
+function Archipelago:ScoutLocation(location_name, create_hint)
+    Facade.LocationManager:ScoutLocation(location_name, create_hint)
+end
+
+function Archipelago:ScoutMerchants()
+    local location_names = {}
+    for _, shop in ipairs(Data.shops) do
+        if self:isRegionExcluded(shop.region) then goto continue end
+
+
+        for i = 1, self.options.location_per_shop, 1 do
+            local current_name = "Merchant (" .. shop.region .. "): " .. shop.name .. " - Item " .. tostring(i)
+            table.insert(location_names, current_name)
+        end
+
+        if shop.has_fight then
+            local fight = "Merchant (" .. shop.region .. "): " .. shop.name .. " - Fight"
+            table.insert(location_names, fight)
+
+            for i = 1, self.options.extra_location_per_shop, 1 do
+                local current_name = "Merchant (" .. shop.region .. "): " .. shop.name .. " - Extra Item " .. tostring(i)
+                table.insert(location_names, current_name)
             end
         end
-    end)
+        
+        ::continue::
+    end
+
+    Logger:info("Total merchant scoutted : " .. #location_names)
+    for index, loc_name in ipairs(location_names) do
+        Logger:info(index .. " -> " .. loc_name)
+    end
+    self:ScoutLocation(location_names, false)
+
 end
+
+---Send a location check
+---@param location_id number Location ID
+function Archipelago:SendLocationCheckByID(location_id)
+    Facade.LocationManager:SendLocationCheckByID(location_id)
+end
+
+---Send victory/completion
+function Archipelago:SendVictory()
+    Facade.LocationManager:SendVictory()
+end
+
+---Send Gommage DeathLink
+function Archipelago:SendGommage()
+    Facade.DeathLinkManager:SendGommage()
+end
+
+---Send DeathLink
+---@param msg string Death message
+---@param players_id table|nil Player IDs
+---@param games table|nil Games
+---@param tags table|nil Tags
+function Archipelago:SendDeathLink(msg, players_id, games, tags)
+    if self:CanReceiveDeathLink() then
+        Facade.DeathLinkManager:SendDeathLink(msg, players_id, games, tags)
+    end
+end
+
+function Archipelago:CanReceiveDeathLink()
+    local time = self.apSystem:GetClient():GetServerTime()
+    
+    return time >= self.lastDeathLink + 30 and not self.wasDeathLinked
+end
+
+function Archipelago:LastDeathLinkInSeconds()
+    local time = self.apSystem:GetClient():GetServerTime()
+
+    return time - self.lastDeathLink
+end
+
+---Handle capacity item (legacy compatibility)
+---@param item_data ItemData
+function Archipelago:HandleCapacityItem(item_data)
+    Facade.CapacityHandler:Handle(item_data)
+end
+
+---Handle trap item (legacy compatibility)
+---@param item_data ItemData
+function Archipelago:HandleTrapItem(item_data)
+    Facade.TrapHandler:Handle(item_data)
+end
+
+---Get level for an item (legacy compatibility)
+---@param gear_type string
+---@param id integer
+---@return integer level
+function Archipelago:GetLevelItem(gear_type, id)
+    return Facade.ItemReceiver:GetLevelItem(gear_type, id)
+end
+
+function Archipelago:isRegionExcluded(region_name) 
+    local opt_endgame = self.options.exclude_endgame_locations or 0
+    local opt_tower = self.options.exclude_endless_tower or 0
+
+    if opt_endgame ~= 0 and opt_tower ~= 0 then
+        return false
+    end
+
+    if opt_tower == 0 and string.find(region_name, "Endless Tower") then
+        return true
+    end
+
+    local exclusion_level = self:GetExclusionLevel()
+    
+    if CONSTANTS.CONFIG.REGION_LEVEL[region_name] == nil then
+        Logger:warn(region_name .. ' is not found in config region level, returning false')
+        return false
+    end
+
+    if opt_endgame == 0 and CONSTANTS.CONFIG.REGION_LEVEL[region_name] > exclusion_level then
+        return true
+    end
+
+    return false
+end
+
+function Archipelago:GetExclusionLevel()
+    local level = 33
+    if self.options.goal == 0 then
+        level = 15
+    elseif self.options.goal == 1 then
+        level = 16
+    elseif self.options.goal == 4 then
+        level = 28
+    end
+
+    return level
+end
+
+---Get item from AP data (utility function)
+---@param item_id integer
+---@return table|nil item
+function GetItemFromAPData(item_id)
+    local player = Archipelago:GetPlayer()
+    local item = {}
+    
+    if not Archipelago.apSystem then
+        return nil
+    end
+    
+    item["name"] = Archipelago.apSystem:GetClient():GetItemName(item_id, player["game"])
+
+    if not item["name"] then
+        return nil
+    end
+
+    item["id"] = item_id
+
+    return item
+end
+
+return Archipelago
