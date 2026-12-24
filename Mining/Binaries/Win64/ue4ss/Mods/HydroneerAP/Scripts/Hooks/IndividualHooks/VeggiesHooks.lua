@@ -26,7 +26,7 @@ end
 
 GlobalVeggiesDict = GlobalVeggiesDict or {}
 
-local SCALEIN = "/Game/WorldObj/Items/Resources/Veg/BP_ParentVeg.BP_ParentVeg_C:ScaleIn"
+local PARENT_VEG = "/Game/WorldObj/Items/Resources/Veg/BP_ParentVeg.BP_ParentVeg_C"
 local TRACKED = {
     BP_VegTomato_C   = "Tomato",
     BP_VegCarrot_C   = "Carrot",
@@ -36,13 +36,11 @@ local TRACKED = {
     BP_VegBeetroot_C = "Beetroot",
 }
 
-local seen = {}
-
 function VeggiesHooks:Register(hookManager, dependencies)
     local logger = dependencies.logger
 
     hookManager:Register(
-        "/Game/WorldObj/Items/Resources/Veg/BP_ParentVeg.BP_ParentVeg_C:ScaleIn",
+        PARENT_VEG + ":ScaleIn",
         function(context, ...)
             self:GrowVeggies(context)
 			--self.dumpProps(context, ...)
@@ -64,8 +62,7 @@ function VeggiesHooks:GrowVeggies(context)
 
     local label = TRACKED[class]
     if not label then return end        -- not one we count
-    if seen[key] then return end        -- already counted this instance
-    seen[key] = true
+
 
     GlobalVeggiesDict[label] = (GlobalVeggiesDict[label] or 0) + 1
 	print("GlobalVeggiesDict updated : "..label.." =>"..TableHelpers.Dump(GlobalVeggiesDict[label]))

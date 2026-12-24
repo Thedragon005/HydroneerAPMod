@@ -5,14 +5,13 @@ local StatsUI = { widget = nil, text = nil, visible = false, looping = false }
 -- Fixed display order (pairs() order is random in Lua)
 local SECTIONS = {
     { title = "ORES",    dict = "GlobalOreDict",
-      keys = { "OreIron", "OreGold", "OreCloutium", "OreCorestone", "OreScrap", "OreShard" } },
+      keys = { "Iron", "Gold", "Cloutium", "Corestone", "Shard" } },
 	{ title = "GEMS",    dict = "GlobalOreDict",
-      keys = { "GemSaphire", "GemRuby", "GemEmerald", "GemDiamond", "GemOnyx" } },
+      keys = { "Sapphire", "Ruby", "Emerald", "Diamond", "Onyx" } },
     { title = "VEGGIES", dict = "GlobalVeggiesDict",
       keys = { "Tomato", "Carrot", "Corn", "Onion", "Broccoli", "Beetroot" } },
     { title = "QUESTS",  dict = "GlobalQuestDict",
-      keys = { "Farming", "Prospecting", "Crafting",
-               "KingGuard01", "KingGuard02", "KingGuard03", "KingGuard04", "King" } },
+      keys = { "Farming", "Prospecting", "Crafting"} },
 }
 
 local function FormatValue(v)

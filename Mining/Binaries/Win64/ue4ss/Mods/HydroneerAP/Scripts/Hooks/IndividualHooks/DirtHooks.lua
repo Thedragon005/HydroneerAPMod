@@ -24,9 +24,24 @@ local function GetChunkInfo(chunk)
     }
 end
 
+local TRACKED = {
+    OreIron   		= "Iron",
+    OreGold   		= "Gold",
+    OreCloutium     = "Cloutium",
+    OreCorestone    = "Corestone",
+    OreShard 		= "Shard",
+    GemSapphire 	= "Sapphire",
+	GemRuby 		= "Ruby",
+	GemEmerald 		= "Emerald",
+	GemDiamond 		= "Diamond",
+	GemOnyx 		= "Onyx"
+}
+
 local function CountOre(key)
-    GlobalOreDict[key] = (GlobalOreDict[key] or 0) + 1
-    print("GlobalOreDict updated : "..key.." =>"..TableHelpers.Dump(GlobalOreDict[key]))
+	local label = TRACKED[key]
+	if not label then return end
+    GlobalOreDict[label] = (GlobalOreDict[label] or 0) + 1
+    print("GlobalOreDict updated : "..label.." =>"..TableHelpers.Dump(GlobalOreDict[label]))
 end
 
 function DirtHooks:Register(hookManager, dependencies)

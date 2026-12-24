@@ -8,37 +8,12 @@ local json 			= require "Utils.json"
 local SAVE_DIR = "../../Content/Paks/LogicMods/HydroneerRandomizer_data/"
 
 GlobalOreDict = {
-	OreIron = 0,
-	OreGold = 0,
-	OreCloutium = 0,
-	OreCorestone = 0,
-	OreScrap = 0,
-	OreShard = 0,
-	GemSaphire = 0,
-	GemRuby = 0,
-	GemEmerald = 0,
-	GemDiamond = 0,
-	GemOnyx = 0
 }
 
 GlobalQuestDict = {
-	Farming = 0,
-	Prospecting = 0,
-	Crafting = 0,
-	KingGuard01 = false,
-	KingGuard02 = false,
-	KingGuard03 = false,
-	KingGuard04 = false,
-	King = false
 }
 
 GlobalVeggiesDict = {
-	Tomato = 0,
-	Carrot = 0,
-	Corn = 0,
-	Onion = 0, 
-	Broccoli = 0,
-	Beetroot = 0,
 }
 
 UnlockedShopItemsList = {
