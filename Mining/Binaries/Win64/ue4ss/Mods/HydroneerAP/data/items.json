@@ -1041,5 +1041,47 @@
 		"internal_name": "BP_EmptySoupBowl_C",
 		"quantity": 1,
 		"progressive": 1
+    },
+	{ 
+		"type": "Relics",
+		"name": "Relic: Arrow",
+		"internal_name": "BP_RelicArrow",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Relics",
+		"name": "Relic: Cross",
+		"internal_name": "BP_RelicCross",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Relics",
+		"name": "Relic: Goblet",
+		"internal_name": "BP_RelicGoblet",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Relics",
+		"name": "Relic: Skull",
+		"internal_name": "BP_RelicSkull",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Relics",
+		"name": "Relic: Spyglass",
+		"internal_name": "BP_RelicSpyglass",
+		"quantity": 1,
+		"progressive": 1
+    },
+	{ 
+		"type": "Relics",
+		"name": "Relic: Sword",
+		"internal_name": "BP_RelicSword",
+		"quantity": 1,
+		"progressive": 1
     }
 ]
